@@ -1,13 +1,12 @@
-import os
+from pathlib import Path
 
-JOKE = "The wellness room takes reservations, and the crying slots book out by nine."
-
+final_line = "The wellness room takes reservations, and the crying slots book out by nine."
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(JOKE)
-
+    out_folder = Path("/output")
+    out_folder.mkdir(parents=True, exist_ok=True)
+    with open(out_folder / "entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(final_line)
 
 if __name__ == "__main__":
     main()
