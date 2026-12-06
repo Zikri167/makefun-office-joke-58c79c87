@@ -1,6 +1,6 @@
 import os
 
-JOKE = "Our wellness room takes reservations, and the crying slots book out first."
+JOKE = "The wellness room takes reservations, and the crying slots book out by nine."
 
 
 def main():
