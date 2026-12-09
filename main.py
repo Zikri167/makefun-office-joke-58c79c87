@@ -1,12 +1,17 @@
-from pathlib import Path
+import os
 
-final_line = "The wellness room takes reservations, and the crying slots book out by nine."
+SETUP = "Our wellness room takes reservations, and someone has the crying slot booked"
+PUNCHLINE = "as a recurring meeting."
+ENTRY_TEXT = f"{SETUP} {PUNCHLINE}"
 
-def main():
-    out_folder = Path("/output")
-    out_folder.mkdir(parents=True, exist_ok=True)
-    with open(out_folder / "entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(final_line)
+
+def write_entry():
+    output_dir = "/output"
+    os.makedirs(output_dir, exist_ok=True)
+    entry_path = os.path.join(output_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY_TEXT)
+
 
 if __name__ == "__main__":
-    main()
+    write_entry()
